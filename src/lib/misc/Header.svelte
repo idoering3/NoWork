@@ -1,12 +1,11 @@
 <script lang='ts'>
-    import Logo from "$lib/misc/Logo.svelte";
     import WindowButtons from "./WindowButtons.svelte";
     
 </script>
 
 <div class="header" data-tauri-drag-region>
     <navbar data-tauri-drag-region>
-        <Logo/>
+
     </navbar>
     <div data-tauri-drag-region>
         <p id="gradient-text" data-tauri-drag-region>NoWork</p>
