@@ -103,7 +103,7 @@ export class ShaderRenderer {
 
             void main() {
                 vec2 uv = gl_FragCoord.xy / u_resolution.xy;
-                vec2 toCenter = (uv - u_center) / vec2(1.25, 1.0);
+                vec2 toCenter = (uv - u_center) / vec2(1.2, 1.0);
                 float dist = length(toCenter);
                 float angle = atan(toCenter.y, toCenter.x);
 
