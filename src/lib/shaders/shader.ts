@@ -26,8 +26,11 @@ export class ShaderRenderer {
     lastFrameTime: number = 0;
 
     // Interpolation
-    currentCenter: [number, number] = [0.5, 0.1]
-    targetCenter: [number, number] = [0.5, 0.1]
+    // change the y position of the oval
+    targetY = 0.065;
+    // 0,0 at bottom left due to opengl
+    currentCenter: [number, number] = [0.5, this.targetY]
+    targetCenter: [number, number] = [0.5, this.targetY]
     lerpFactor: number = 0.15
 
     constructor(
@@ -100,7 +103,7 @@ export class ShaderRenderer {
 
             void main() {
                 vec2 uv = gl_FragCoord.xy / u_resolution.xy;
-                vec2 toCenter = uv - u_center;
+                vec2 toCenter = (uv - u_center) / vec2(1.25, 1.0);
                 float dist = length(toCenter);
                 float angle = atan(toCenter.y, toCenter.x);
 
@@ -121,6 +124,7 @@ export class ShaderRenderer {
                 gl_FragColor = vec4(color, 1.0);
             }
         `;
+        // yeah so the toCenter vec2 has (horizontalScale, verticalScale);
 
         const vertexShader = this.compileShader(gl.VERTEX_SHADER, vertexSrc);
         const fragmentShader = this.compileShader(gl.FRAGMENT_SHADER, fragmentSrc);
@@ -245,7 +249,7 @@ export class ShaderRenderer {
     async updateSunTarget(lat: number, lon: number, radiusX = 0.4, radiusY = 0.2) {
         const sunPos = SunCalc.getPosition(new Date(), lat, lon);
         const x = 0.5 - radiusX * Math.sin(sunPos.azimuth);
-        const y = 0.09 - radiusY * Math.sin(sunPos.altitude);
+        const y = this.targetY - 0.01 - radiusY * Math.sin(sunPos.altitude);
         if (this.animationId !== null) {
             this.targetCenter = [x, y];
         }
@@ -301,23 +305,4 @@ export function cssVarToRGBArray(varName: string): [number, number, number] {
 
     // fallback white
     return [1, 1, 1]
-}
-
-export async function getUserSunPosition(
-    radiusX: number = 0.4,
-    radiusY: number = 0.2
-): Promise<{ x: number; y: number }> {
-    const position = await new Promise<GeolocationCoordinates>((resolve, reject) => {
-        if (!navigator.geolocation) return reject("Geolocation not supported");
-        navigator.geolocation.getCurrentPosition(
-        (pos) => resolve(pos.coords),
-        (err) => reject(err)
-        );
-    });
-
-    const sunPos = SunCalc.getPosition(new Date(), position.latitude, position.longitude);
-    const x = 0.5 - radiusX * Math.sin(sunPos.azimuth);
-    const y = 0.09 - radiusY * Math.sin(sunPos.altitude);
-
-    return { x, y };
 }
