@@ -102,8 +102,8 @@
         <div class="main">
             {#key page.url.pathname}
                 <content 
-                    // in:fly={{ duration: 300, y: 150, easing: circInOut}} 
-                    // out:fade={{ duration: 150, easing: quartInOut}}
+                    in:fly={{ duration: 300, y: 150, easing: circInOut}} 
+                    out:fade={{ duration: 150, easing: quartInOut}}
                 >
                     <CustomScrollbar>
                         {@render children?.()}
