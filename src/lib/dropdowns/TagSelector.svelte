@@ -115,7 +115,7 @@
 	];
 </script>
 
-<div class="container" transition:fly|global={{ duration: 1500, delay:400, y:7, easing: quartOut }}>
+<div class="container" in:fly|global={{ duration: 1500, delay:400, y:7, easing: quartOut }}>
 	<div class="dropdown-container" bind:this={dropdownEl}>
 		<Button class="square circular" flavor="outline" Icon={Tags} onclick={() => (dropdownOpen = !dropdownOpen)}>
 		</Button>
