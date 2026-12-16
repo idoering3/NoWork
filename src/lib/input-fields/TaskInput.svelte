@@ -145,7 +145,7 @@
 <svelte:window onkeydown={handleKeydown} />
 
 {#if show}
-    <div class="task-bar" in:fly={{ duration: 1500, delay:600, y:15, easing: quartOut }}>
+    <div class="task-bar" in:fly|global={{ duration: 1500, delay:600, y:15, easing: quartOut }}>
         {#if showTags}
             <TextSuggestor xpos={textWidth} text={validTags} typedText={typedTagText} selectText={onSelect}/>
         {/if}

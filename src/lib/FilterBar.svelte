@@ -78,12 +78,14 @@
 			return; // Clicked button inside dropdown, do nothing
 		}
 	}
+
+    let priorityAnimDelay = $derived(150 + 50 * (tags.length + 2));
 </script>
 
 <div class="filter-container">
     <div class="filter-container-child">
         {#each tags as tag, i}
-            <div in:fly={{ y: 15, duration: 1000, delay: 150 + 75 * (i + 1), easing: quartOut}}>
+            <div in:fly|global={{ y: 15, duration: 1000, delay: 150 + 50 * (i + 1), easing: quartOut}}>
                 <BadgeButton 
                     onClick={() => toggleFilterTag(tag)}
                     style={filter.tags.some(selected => selected.id === tag.id) ? `
@@ -99,7 +101,7 @@
         
 
         <!-- DO ALL THE PRIORITIES HERE -->
-        <div class="priority-button-group" in:fly={{ y:15, duration: 1000, delay: 300 + 75 * (tags.length + 1), easing: quartOut}}>
+        <div class="priority-button-group" in:fly={{ y:15, duration: 1000, delay: priorityAnimDelay, easing: quartOut}}>
             <BadgeButton
                 onClick={() => toggleFilterPriority("high")}
                 style={`

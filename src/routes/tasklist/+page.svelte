@@ -2,7 +2,7 @@
     import { invoke } from "@tauri-apps/api/core";
     import { type Task, type Tag, type TaskPriority, getCompletedTaskCount, submitTask, getIncompleteTasks, type CreateTask, completeTask, deleteTask, getAllTags } from "$lib/tasks/task";
     import TaskCard from "$lib/TaskCard.svelte";
-    import { onDestroy, onMount } from "svelte";
+    import { onDestroy, onMount, tick } from "svelte";
     import { fly } from "svelte/transition";
     import { quartIn, quartInOut, quartOut } from "svelte/easing";
     import { load } from "@tauri-apps/plugin-store";
@@ -57,6 +57,8 @@
         }
     }
 
+    // for tasks animations
+    let tasksReady = $state(false);
     let runCollapse = $state(true);
 
 	onMount(() => {
@@ -78,12 +80,11 @@
         return false;
     }
 
-    let selectedTag: Tag | null = $state(null);
-
     onMount (async () => {
         // probably don't need this
         taskState.tasks = await getIncompleteTasks();
         tagState.tags = await getAllTags();
+        
         const store = await load(".settings.json");
 
         let filterStore = await store.get<TaskFilter>("taskFilter");
@@ -91,10 +92,10 @@
             filter = filterStore;
         }
 
-        const tag = await store.get<{ id: number, name: string, color: 'default' | 'outline' | 'danger' | 'blue' }>("selectedTag");
-        if (tag) {
-            selectedTag = tag;
-        }
+        tasksReady = true;
+        
+        await tick();
+        runCollapse = false;
     });
 
     let visibleTasks = $derived(
@@ -148,22 +149,21 @@
         <div class='task-container' bind:this={taskContainer} in:fly|global={{ duration: 1500, delay:300, y:30, easing: quartOut }}>
             <CustomScrollbar>
                 <div style="position: relative;">
-                    {#key selectedTag}
-                        <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                    <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                        {#if tasksReady}
                             {#each visibleTasks as task, i (task.id)}
                             <!-- No effing clue why, but the animate and transitions MUST be separated. It breaks otherwise -->
-                                <div animate:flip|global={{ duration: 300, easing: quartInOut }}>
+                                <div animate:flip={{ duration: 300, easing: quartInOut }}>
                                     <div
                                             in:fly|global={{ duration: 1000, y: 15, easing: quartOut, delay: runCollapse ? 150 + 75 * (i + 1) : 0 }}
-                                            out:fly|global={{ duration: 150, y: -15, easing: quartIn }}
-                                            onintroend={() => runCollapse ? runCollapse = false : ""}
+                                            out:fly={{ duration: 150, y: -15, easing: quartIn }}
                                         >
                                         <TaskCard {task} onComplete={completeTask} onDelete={deleteTask} onUpdate={refreshTask}/>
                                     </div>
                                 </div>
                             {/each}
-                        </div>
-                    {/key}
+                        {/if}
+                    </div>
                 </div>
             </CustomScrollbar>
         </div>
