@@ -12,6 +12,13 @@ export const taskPriorityOptions = [
 
 export type TaskPriority = "low" | "medium" | "high" | null;
 
+// can't include the null option for a record, must handle
+export const TaskPriorityByWeight: Record<NonNullable<TaskPriority>, number> = {
+    low: 1,
+    medium: 2,
+    high: 3,
+};
+
 export interface Task {
   id: number;
   name: string;

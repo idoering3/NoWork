@@ -1,5 +1,5 @@
 <script lang='ts'>
-    import { CircleSmall, ListFilter, X } from "@lucide/svelte";
+    import { ArrowDownAZ, CircleSmall, ListFilter, X } from "@lucide/svelte";
     import BadgeButton from "./BadgeButton.svelte";
     import type { TaskFilter } from "./types/filter";
     import type { Tag, TaskPriority } from "./tasks/task";
@@ -9,7 +9,11 @@
     import FilterSelector from "./dropdowns/FilterSelector.svelte";
     import { onMount } from "svelte";
     import { DateFilter } from "./misc/dateFilter";
-  import Pill from "./misc/Pill.svelte";
+    import Pill from "./misc/Pill.svelte";
+    import SorterSelector from "./dropdowns/SorterSelector.svelte";
+    import { SortingMethod } from "./types/sort";
+    import type {TaskSort} from "./types/sort";
+  import { sorter } from "./tasks/sortStore.svelte";
 
     interface Props {
         filter: TaskFilter;
@@ -54,6 +58,8 @@
         await saveFilter(filter);
     }
 
+    // sorting and filtering dropdown enabling
+    let sorterSelectorEnabled = $state(false);
     let filterSelectorEnabled = $state(false);
     let dateFilter = $state<DateFilter>(null);
 
@@ -64,15 +70,18 @@
 		return () => document.removeEventListener('click', handleClickOutside);
 	});
 
-	let dropdownEl: HTMLElement;
+	let filterDropdownEl: HTMLElement;
+	let sorterDropdownEl: HTMLElement;
 
 	function handleClickOutside(event: MouseEvent) {
 		const target = event.target as HTMLElement;
 
-		if (!dropdownEl.contains(target)) {
+		if (!filterDropdownEl.contains(target)) {
 				filterSelectorEnabled = false;
-			return;
 		}
+        if (!sorterDropdownEl.contains(target)) {
+                sorterSelectorEnabled = false;
+        }
 
 		if (target.closest('button')) {
 			return; // Clicked button inside dropdown, do nothing
@@ -83,7 +92,7 @@
 </script>
 
 <div class="filter-container">
-    <div class="filter-container-child">
+    <div class="right-container-child">
         {#each tags as tag, i}
             <div in:fly|global={{ y: 15, duration: 1000, delay: 150 + 50 * (i + 1), easing: quartOut}}>
                 <BadgeButton 
@@ -159,16 +168,16 @@
 
 
     <!-- RIGHT FILTER (DETAILED FILTER) -->
-    <div class="filter-container-child">
-        <div bind:this={dropdownEl}>
+    <div class="right-container-child">
+        <div bind:this={filterDropdownEl}>
             <!-- TODO MORE ROBUST CHECKS FOR IF A FILTER IN THE DROPDOWN IS ENABLED -->
-
+            
             <BadgeButton
                 onClick={() => filterSelectorEnabled = !filterSelectorEnabled}
                 style={`${(filter.date) ? `
                         background-color: color-mix(in srgb, var(--primary-dark), transparent 90%);
                         border: 1px solid var(--primary-dark);
-                    ` : ""}`
+                        ` : ""}`
                     }
             >
                 <ListFilter size={14}/>
@@ -178,9 +187,26 @@
                 </div>
             </BadgeButton>
             {#if filterSelectorEnabled}
-                <FilterSelector 
+            <FilterSelector 
                     dateFilter={filter.date}
                     onchange={(newDateFilter) => filterByDate(newDateFilter)}
+                />
+            {/if}
+        </div>
+        <div bind:this={sorterDropdownEl}>
+            <BadgeButton
+                onClick={() => sorterSelectorEnabled = !sorterSelectorEnabled}
+                style={`${(filter.date) ? `
+                        background-color: color-mix(in srgb, var(--primary-dark), transparent 90%);
+                        border: 1px solid var(--primary-dark);
+                    ` : ""}`
+                    }
+            >
+                <ArrowDownAZ size={14} />
+            </BadgeButton>
+            {#if sorterSelectorEnabled}
+                <SorterSelector 
+                    sorter={sorter}
                 />
             {/if}
         </div>
@@ -189,7 +215,7 @@
 
 
 <style>
-    .filter-container-child {
+    .right-container-child {
         display: flex;
         flex-direction: row;
         margin: 1rem 0rem;

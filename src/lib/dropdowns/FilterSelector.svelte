@@ -1,6 +1,6 @@
 <script lang='ts'>
 	import { DateFilter } from "$lib/misc/dateFilter";
-	import { quartInOut } from "svelte/easing";
+	import { quartInOut, quartOut } from "svelte/easing";
 	import { fly } from "svelte/transition";
 
 	interface Props {
@@ -16,7 +16,7 @@
 </script>
 
 <div class="container">
-    <div class="context-menu" transition:fly={{ duration: 150, y:-15, easing: quartInOut }}>
+    <div class="context-menu" transition:fly={{ duration: 300, y:-15, easing: quartOut }}>
         <h5 style="color: var(--faded-text)">Due date</h5>
 		<div class="button-holder">
 			<button 

@@ -13,6 +13,8 @@
     import FilterBar from "$lib/FilterBar.svelte";
     import TaskInput from "$lib/input-fields/TaskInput.svelte";
     import { completedTaskCount, tagState, taskState } from "$lib/tasks/taskStore.svelte";
+  import { sortingFunctions } from "$lib/types/sort";
+  import { sorter } from "$lib/tasks/sortStore.svelte";
 
     let show = $state(false);
 
@@ -101,12 +103,7 @@
     let visibleTasks = $derived(
         taskState.tasks
             .filter(task => matchesFilter(task, filter))
-            .sort((a, b) => {
-                if (!a.dueDate && !b.dueDate) return 0;
-                if (!a.dueDate) return 1;
-                if (!b.dueDate) return -1;
-                return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
-    }));
+            .sort((a, b) => sortingFunctions[sorter.method](a, b, sorter.ascending)));
 
     let pageEl = $state<HTMLElement>();
     setPageEl( () => pageEl );
