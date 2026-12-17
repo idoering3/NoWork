@@ -17,6 +17,9 @@
 
     type WidgetType = "calendar" | "tasks" | "weather";
 
+
+    let split =11;
+    let tot = 15;
     // let's store the grid data as data
     let items: {
         id: string;
@@ -26,9 +29,9 @@
         w: number;
         h: number;
     }[] = [
-        { id: "calendar", component: "calendar", x: 0, y: 0, w: 6, h: 4 },
-        { id: "weather", component: "weather", x: 6, y: 0, w: 2, h: 2 },
-        { id: "tasks", component: "tasks", x: 6, y: 2, w: 2, h: 2 }
+        { id: "calendar", component: "calendar", x: 0, y: 0, w: split, h: 4 },
+        { id: "weather", component: "weather", x: split, y: 0, w: tot-split, h: 2 },
+        { id: "tasks", component: "tasks", x: split, y: 2, w: tot-split, h: 2 }
     ];
 
     // registry of components
@@ -282,8 +285,8 @@
     }
     .grid {
         display: grid;
-        grid-template-columns: repeat(8, 1fr);
-        grid-auto-rows: 130px;
+        grid-template-columns: repeat(15, 1fr);
+        grid-auto-rows: 8.25rem;
         gap: 2rem;
         margin-right: 3rem;
     }
