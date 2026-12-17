@@ -1,4 +1,4 @@
-import { SortingMethod, type TaskSort } from "$lib/types/sort";
+import { sortingDefaultAscending, SortingMethod, type TaskSort } from "$lib/types/sort";
 import { load } from "@tauri-apps/plugin-store";
 
 
@@ -21,4 +21,17 @@ export async function loadSorter() {
     if (savedSort) {
         Object.assign(sorter, savedSort);
     }
+}
+
+export async function changeSortingMethod(method: SortingMethod) {
+    if (sorter.method !== method) {
+        sorter.method = method;
+        sorter.ascending = sortingDefaultAscending[method];
+        await saveSorter();
+    }
+}
+
+export async function changeSortingDirection(direction: boolean) {
+    sorter.ascending = direction;
+    await saveSorter();
 }

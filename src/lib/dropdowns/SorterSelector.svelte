@@ -1,17 +1,9 @@
 <script lang='ts'>
 	import { DateFilter } from "$lib/misc/dateFilter";
-  import { saveSorter, sorter } from "$lib/tasks/sortStore.svelte";
+  import { changeSortingDirection, changeSortingMethod, saveSorter, sorter } from "$lib/tasks/sortStore.svelte";
   import { sortingDefaultAscending, sortingLabels, SortingMethod, type TaskSort } from "$lib/types/sort";
 	import { quartInOut, quartOut } from "svelte/easing";
 	import { fly } from "svelte/transition";
-
-    async function changeSortingMethod(method: SortingMethod) {
-        if (sorter.method !== method) {
-            sorter.method = method;
-            sorter.ascending = sortingDefaultAscending[method];
-            await saveSorter();
-        }
-    }
 </script>
 
 <div class="container">
@@ -22,7 +14,7 @@
                 class="due-button"
                 class:selected={sorter.ascending}
                 style="border-radius: 0px 0px 0 0; border-right: 1px solid var(--border-color);"
-                onclick={() => sorter.ascending = true}
+                onclick={() => changeSortingDirection(true)}
             >
                 Ascending
             </button>
@@ -30,7 +22,7 @@
                 class="due-button"
                 class:selected={!sorter.ascending}
                 style="border-radius: 0px 0px 0 0; border-left: 1px solid var(--border-color);"
-                onclick={() => sorter.ascending = false}
+                onclick={() => changeSortingDirection(false)}
             >
                 Descending
             </button>
