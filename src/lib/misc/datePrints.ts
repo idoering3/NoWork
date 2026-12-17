@@ -12,6 +12,7 @@ export const dateFormats = {
     textEuropean: getTextEuropeanDate,
     monthDay: getMonthDayDate,
     dayOfWeekAndMonth: getDayOfWeekAndTextStandardDateShort,
+    dayOfWeekAndLongMonth: getDayOfWeekAndTextStandardDateLong,
     dayOfWeekFull: getDayOfWeekAndFullDate,
     dayOfWeekShort: getDayOfWeekShort,
     dayOfWeekOnly: getDayOfWeek
@@ -55,6 +56,14 @@ export function getTextEuropeanDate(date: Date): string {
 
 export function getMonthDayDate(date: Date): string {
     return date.toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric'
+    });
+}
+
+export function getDayOfWeekAndTextStandardDateLong(date: Date) : string {
+    return date.toLocaleDateString('en-US', {
+        weekday: 'long',
         month: 'long',
         day: 'numeric'
     });
