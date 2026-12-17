@@ -124,6 +124,10 @@
             weight: 1.0
         },
         {
+            message: "안녕하세요",
+            weight: 0.2
+        },
+        {
             message: "Howdy",
             weight: 0.7
         },
