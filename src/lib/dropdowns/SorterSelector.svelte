@@ -1,18 +1,16 @@
 <script lang='ts'>
 	import { DateFilter } from "$lib/misc/dateFilter";
-  import { sortingLabels, SortingMethod, type TaskSort } from "$lib/types/sort";
+  import { saveSorter, sorter } from "$lib/tasks/sortStore.svelte";
+  import { sortingDefaultAscending, sortingLabels, SortingMethod, type TaskSort } from "$lib/types/sort";
 	import { quartInOut, quartOut } from "svelte/easing";
 	import { fly } from "svelte/transition";
 
-	interface Props {
-		sorter: TaskSort;
-	}
-
-    
-	let { sorter = $bindable() }: Props = $props();
-
-    function changeSortingMethod(method: SortingMethod) {
-        sorter.method = method;
+    async function changeSortingMethod(method: SortingMethod) {
+        if (sorter.method !== method) {
+            sorter.method = method;
+            sorter.ascending = sortingDefaultAscending[method];
+            await saveSorter();
+        }
     }
 </script>
 
@@ -42,7 +40,7 @@
             {#each Object.values(SortingMethod) as method (method)}
                 <button 
                     class="due-button"
-                    class:selected={sortingLabels[method] === sortingLabels[sorter.method]}
+                    class:selected={method === sorter.method}
                     style="border-radius: 0px 0px 0 0; border-bottom: 1px solid var(--border-color);"
                     onclick={() => changeSortingMethod(method)}
                 >

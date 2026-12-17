@@ -196,7 +196,7 @@
         <div bind:this={sorterDropdownEl}>
             <BadgeButton
                 onClick={() => sorterSelectorEnabled = !sorterSelectorEnabled}
-                style={`${(filter.date) ? `
+                style={`${(sorter.method != SortingMethod.DueDate || !sorter.ascending) ? `
                         background-color: color-mix(in srgb, var(--primary-dark), transparent 90%);
                         border: 1px solid var(--primary-dark);
                     ` : ""}`
@@ -205,9 +205,7 @@
                 <ArrowDownAZ size={14} />
             </BadgeButton>
             {#if sorterSelectorEnabled}
-                <SorterSelector 
-                    sorter={sorter}
-                />
+                <SorterSelector />
             {/if}
         </div>
     </div>

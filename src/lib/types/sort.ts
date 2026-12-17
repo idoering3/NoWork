@@ -23,6 +23,13 @@ export const sortingLabels: Record<SortingMethod, string> = {
     dateCreated: "Date created",
 };
 
+export const sortingDefaultAscending: Record<SortingMethod, boolean> = {
+    dueDate: true,
+    priority: false,
+    alphabetical: true,
+    dateCreated: false,
+}
+
 // sorting functions mapping
 // the comparator is intended to compare two tasks, and then from there depending on ascending or descending we order them...
 // returning a negative -> a before b
@@ -60,8 +67,6 @@ export const sortingFunctions: Record<SortingMethod, Comparator> = {
         return diff * direction;
     },
     [SortingMethod.Alphabetical]: (a, b, ascending) => {
-        const nameA = a.name;
-        const nameB = b.name;
         const comparison = a.name.localeCompare(b.name, undefined, {
             sensitivity: "base",
             numeric: true

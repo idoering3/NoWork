@@ -14,7 +14,7 @@
     import TaskInput from "$lib/input-fields/TaskInput.svelte";
     import { completedTaskCount, tagState, taskState } from "$lib/tasks/taskStore.svelte";
   import { sortingFunctions } from "$lib/types/sort";
-  import { sorter } from "$lib/tasks/sortStore.svelte";
+  import { loadSorter, saveSorter, sorter } from "$lib/tasks/sortStore.svelte";
 
     let show = $state(false);
 
@@ -86,6 +86,8 @@
         // probably don't need this
         taskState.tasks = await getIncompleteTasks();
         tagState.tags = await getAllTags();
+
+        await loadSorter();
         
         const store = await load(".settings.json");
 
